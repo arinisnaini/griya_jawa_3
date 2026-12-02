@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../data/dashboard_models.dart';
+import '../models/dashboard_models.dart';
 
 class HeroCarousel extends StatelessWidget {
   final PageController pageController;
