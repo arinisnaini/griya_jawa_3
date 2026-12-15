@@ -1,11 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../data/dashboard_repository.dart';
-import '../data/dashboard_models.dart';
 
-export 'dashboard_providers.dart';
-
-final videoRepositoryProvider = Provider((ref) => DashboardRepository());
+import '../models/dashboard_models.dart';
+import 'dashboard_providers.dart';
 
 final latestVideosProvider = FutureProvider<List<VideoModel>>((ref) async {
-  return await ref.read(videoRepositoryProvider).getLatestVideos();
+  final repository = ref.watch(dashboardRepositoryProvider);
+  return repository.getLatestVideos();
 });
