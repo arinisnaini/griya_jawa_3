@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/theme/app_colors.dart';
 import '../../core/providers/theme_provider.dart';
+import '../../core/widgets/cooperation_footer.dart';
 
 import 'widgets/custom_search_bar.dart';
 import 'widgets/hero_carousel.dart';
@@ -43,7 +44,6 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
   int _selectedTabIndex = 0;
   int _bottomNavIndex = 0;
 
-
   void _startCarouselTimer(int totalHeroes) {
     _stopCarouselTimer();
 
@@ -80,7 +80,6 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
     _carouselTimer = null;
   }
 
-
   @override
   void initState() {
     super.initState();
@@ -100,7 +99,6 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
     }
   }
 
-
   @override
   void dispose() {
     _stopCarouselTimer();
@@ -112,7 +110,6 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
 
     super.dispose();
   }
-
 
   Future<void> _handleRefresh() async {
     await Future.wait([
@@ -145,7 +142,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
           ? FloatingHelpButton(
               isDarkMode: isDarkMode,
               onTap: () {
-              
+
               },
             )
           : null,
@@ -156,7 +153,6 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
       ),
     );
   }
-
 
   void _onBottomNavSelected(int index) {
     setState(() {
@@ -224,7 +220,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-         
+
             _buildHeroSection(
               heroesAsync,
               isDarkMode,
@@ -256,6 +252,10 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                 ),
               ),
             ),
+
+            const CooperationFooter(),
+
+            const SizedBox(height: 110),
           ],
         ),
       ),
@@ -286,7 +286,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
         const SizedBox(height: 24),
 
         if (_selectedTabIndex == 0) ...[
-       
+
           ServicesGrid(
             isDarkMode: isDarkMode,
             onShowAllServices: () {
@@ -306,14 +306,13 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
           const SizedBox(height: 28),
 
           const VideoSection(),
+
         ] else ...[
 
           InformationSection(
             isDarkMode: isDarkMode,
           ),
         ],
-
-        const SizedBox(height: 110),
       ],
     );
   }
