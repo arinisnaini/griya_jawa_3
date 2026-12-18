@@ -1,4 +1,7 @@
+
 import 'package:go_router/go_router.dart';
+import 'package:warungjati_app/warungjati_app.dart';
+
 import '../../features/splash/splash_screen.dart';
 import '../../features/dashboard/dashboard_screen.dart';
 
@@ -12,6 +15,12 @@ final appRouter = GoRouter(
     GoRoute(
       path: '/dashboard',
       builder: (context, state) => const DashboardScreen(),
+    ),
+
+    // Modul Warung Jati
+    GoRoute(
+      path: '/warung-jati',
+      builder: (context, state) => const WarungJatiModule(),
     ),
   ],
 );
