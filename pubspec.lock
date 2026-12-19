@@ -600,6 +600,13 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "0.3.1"
+  kangjati_app:
+    dependency: "direct main"
+    description:
+      path: "packages/kangjati_app"
+      relative: true
+    source: path
+    version: "0.0.1"
   latlong2:
     dependency: transitive
     description:

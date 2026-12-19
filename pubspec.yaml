@@ -32,7 +32,10 @@ dependencies:
    # Local Modules
   warungjati_app:
     path: packages/warungjati_app
-    
+
+  kangjati_app:
+    path: packages/kangjati_app  
+
 
 dev_dependencies:
   flutter_test:
